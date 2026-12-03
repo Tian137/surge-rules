@@ -206,7 +206,7 @@ proxy-groups:
 rule-providers:
   Direct:
     type: http
-    behavior: domain
+    behavior: classical
     interval: 86400
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Direct/Direct.yaml'
     path: ./ruleset/Direct.yaml
@@ -277,24 +277,30 @@ rule-providers:
     interval: 86400
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml'
     path: ./ruleset/PayPal.yaml
-  China:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/China/China.yaml'
-    path: ./ruleset/China.yaml
   ProxyLite:
     type: http
     behavior: classical
     interval: 86400
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy_Classical.yaml'
     path: ./ruleset/Proxy_Classical.yaml
-  ChinaIP:
+  ChinaMax:
+    type: http
+    behavior: classical
+    interval: 86400
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax.yaml'
+    path: ./ruleset/ChinaMax.yaml
+  ChinaMaxDomain:
+    type: http
+    behavior: domain
+    interval: 86400
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml'
+    path: ./ruleset/ChinaMax_Domain.yaml
+  ChinaMaxIP:
     type: http
     behavior: ipcidr
     interval: 86400
-    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaIPs/ChinaIPs_IP.yaml'
-    path: ./ruleset/ChinaIPs_IP.yaml
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ChinaMax/ChinaMax_IP.yaml'
+    path: ./ruleset/ChinaMax_IP.yaml
 rules:
   - IP-CIDR,172.168.201.111/32,DIRECT,no-resolve
   - PROCESS-NAME,tailscaled.exe,DIRECT
@@ -309,19 +315,20 @@ rules:
   - DOMAIN-SUFFIX,yeahfast.com,DIRECT
   - DOMAIN-SUFFIX,dragonli.misaka.be,DIRECT
   - RULE-SET,Direct,DIRECT
-  - RULE-SET,Lan,DIRECT
+  - RULE-SET,Lan,DIRECT,no-resolve
   - RULE-SET,Download,DIRECT
   - RULE-SET,MuseAI,Muse
-  - RULE-SET,OpenAi,OpenAi
-  - RULE-SET,Telegram,Telegram
-  - RULE-SET,YouTube,YouTube
-  - RULE-SET,BiliBili,BiliBili
+  - RULE-SET,OpenAi,OpenAi,no-resolve
+  - RULE-SET,Telegram,Telegram,no-resolve
+  - RULE-SET,YouTube,YouTube,no-resolve
+  - RULE-SET,BiliBili,BiliBili,no-resolve
   - RULE-SET,PayPal,PayPal
-  - RULE-SET,Apple,Apple
+  - RULE-SET,Apple,Apple,no-resolve
   - RULE-SET,Microsoft,Microsoft
-  - RULE-SET,Google,Google
-  - RULE-SET,China,DIRECT
-  - RULE-SET,ProxyLite,Proxy
-  - RULE-SET,ChinaIP,DIRECT
-  - GEOIP,CN,DIRECT
+  - RULE-SET,Google,Google,no-resolve
+  - RULE-SET,ChinaMax,DIRECT
+  - RULE-SET,ChinaMaxDomain,DIRECT
+  - RULE-SET,ProxyLite,Proxy,no-resolve
+  - RULE-SET,ChinaMaxIP,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT,no-resolve
   - MATCH,Final
