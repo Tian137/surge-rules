@@ -317,7 +317,7 @@ rules:
   - RULE-SET,Direct,DIRECT
   - RULE-SET,Lan,DIRECT,no-resolve
   - RULE-SET,Download,DIRECT
-  - RULE-SET,MuseAI,Muse
+  - RULE-SET,MuseAI,Muse,no-resolve
   - RULE-SET,OpenAi,OpenAi,no-resolve
   - RULE-SET,Telegram,Telegram,no-resolve
   - RULE-SET,YouTube,YouTube,no-resolve
