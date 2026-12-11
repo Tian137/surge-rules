@@ -283,6 +283,13 @@ rule-providers:
     interval: 86400
     url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Proxy/Proxy_Classical.yaml'
     path: ./ruleset/Proxy_Classical.yaml
+  ChinaExtra:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: 'https://cdn.jsdelivr.net/gh/Tian137/surge-rules@main/china-extra.list'
+    path: ./ruleset/ChinaExtra.list
   ChinaMax:
     type: http
     behavior: classical
@@ -326,6 +333,7 @@ rules:
   - RULE-SET,Apple,Apple,no-resolve
   - RULE-SET,Microsoft,Microsoft
   - RULE-SET,Google,Google,no-resolve
+  - RULE-SET,ChinaExtra,DIRECT
   - RULE-SET,ChinaMax,DIRECT
   - RULE-SET,ChinaMaxDomain,DIRECT
   - RULE-SET,ProxyLite,Proxy,no-resolve
